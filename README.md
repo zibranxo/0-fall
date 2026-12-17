@@ -1,100 +1,17 @@
 # ZeroFall+
 
-ZeroFall+ is a self-healing, multi-agent security system that unifies Web Application Firewall (WAF) and Endpoint Detection & Response (EDR) into a single intelligent pipeline. It is designed to detect, correlate, remember, and permanently neutralize zero-day attacks using transformer-based anomaly detection, autonomous agents, and immutable threat memory.
+ZeroFall+ is an unfinished prototype exploring how web request and endpoint event data might be normalized and inspected together. The repository does not contain a working WAF/EDR product, deployed anomaly detector, autonomous agent loop, or automatic patching system.
 
-## Problem
+## What is in this repository
 
-Modern security systems struggle with zero-day threats due to:
+- `app.py` contains a FastAPI `/classify` stub with placeholder models. It references `extract_features` and `process_stage1`, which are not defined in that file.
+- `normalization_engine.py` sketches a common schema for sample web and endpoint events.
+- `rule_compiler.py` sketches ModSecurity and YARA-like rule strings; it does not install or apply rules.
+- `threat_hashing.py` hashes selected event fields and simulates a ledger response in Python. It does not submit a blockchain transaction.
+- `res.py` shows a sample request to the local classify endpoint.
 
-- Rule-based WAF and EDR bypasses
-- Web and endpoint security operating in silos
-- ML defenses that are stateless and repeatedly re-infer known threats
-- Manual patching with high latency and false negatives
+Several files also include unfinished top-level calls with names that are not defined in the repository. This code is not ready to run as an integrated system.
 
-This leads to repeated breaches and cascading compromises.
+## Current status
 
-## Solution
-
-ZeroFall+ introduces a unified, adaptive defense architecture:
-
-- Unified WAF + EDR pipeline with transformer-based anomaly detection
-- RoBERTa (MLM + reconstruction loss) for unseen attack detection
-- Blockchain-backed reputation ledger for shared, immutable threat memory
-- Autonomous red–blue agent loop for attack simulation and self-healing
-- LoRA-based incremental learning to adapt without catastrophic forgetting
-
-Once a threat is detected, it is blocked system-wide.
-
-## Multi-Agent Architecture (On-Demand)
-
-ZeroFall+ uses six on-demand agents:
-
-### Red-Team Exploit Generator
-LLM-based fuzzing for SQLi, XSS, RCE, and obfuscated endpoint attacks
-
-### Traffic & Telemetry Collector
-Ingests WAF logs, HTTP traffic, and EDR telemetry
-
-### Anomaly Detection & Correlator
-RoBERTa-based detection with web–endpoint behavior correlation
-
-### Blockchain Reputation Manager
-Behavioral hashing and O(1) ledger lookups
-
-### Blue-Team Auto-Patcher
-Auto-generates WAF, EDR, and YARA rules
-
-### Incremental Learning (LoRA) Agent
-Fine-tunes models on real and synthetic attacks
-
-## Core Tools
-
-### Threat Ingestion & Normalization Tool
-Unifies web and endpoint logs
-
-### Behavioral Hashing & Reputation Tool
-Immutable threat memory via smart contracts
-
-### Rule & Patch Compilation Tool
-Converts LLM output into deployable security rules
-
-## On-Demand API Integration
-
-### Chat API
-- Red-team generation
-- Security copilot explanations
-
-### Media API
-- Malware analysis
-- Evidence attachment
-- Alert explainability
-
-## Use Cases
-
-- Detects novel web exploits and correlates endpoint behavior
-- Instantly blocks repeated attacks using reputation memory
-- Auto-generates WAF and EDR rules for zero-day threats
-- Provides real-time security explanations
-
-## Tech Stack
-
-- AI/ML: RoBERTa, LLaMA (agents), LoRA, PyTorch
-- Security: WAF rules, EDR telemetry, YARA
-- Blockchain: Smart contracts, behavioral hashing, PoA/Testnet
-- Infrastructure: Flask, Nginx, Docker, log pipelines
-
-## Architecture Flow
-
-
-Traffic / Endpoint Events
-↓
-Ingestion & Normalization
-↓
-Transformer Anomaly Detection
-↓
-Web–Endpoint Correlation
-↓
-Reputation Ledger Lookup
-↓
-Known → Block
-Unknown → Simulate → Patch → Learn
+The README previously described planned components such as RoBERTa detection, multi-agent orchestration, blockchain memory, and self-healing patches as if they were implemented. Those capabilities are not demonstrated by the current files. No deployment, detection-quality benchmark, or test result is published here.
